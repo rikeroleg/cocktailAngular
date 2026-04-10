@@ -9,14 +9,8 @@ import {DrinksService} from '../drinks.service';
 })
 export class ControllerComponent implements OnInit {
 
-  name = 'Name: ';
-  type = 'Type: ';
-  category = 'Category: ';
-  glass = 'Glass: ';
-  instructions = 'Instructions: ';
-  ingredients = 'Ingredients: ';
-  measures = 'Measures: ';
   cocktail: any;
+  ingredientList: {name: string, measure: string}[] = [];
 
   constructor(private drinkService: DrinksService) { }
   ngOnInit() {
@@ -25,7 +19,16 @@ export class ControllerComponent implements OnInit {
   getDrink() {
     this.drinkService.getDrink().subscribe(beverage => {
       this.cocktail = beverage;
-     // console.log(this.cocktail);
+      this.ingredientList = [];
+      for (let i = 1; i <= 15; i++) {
+        const name = beverage['strIngredient' + i];
+        if (name && name.trim()) {
+          this.ingredientList.push({
+            name: name.trim(),
+            measure: (beverage['strMeasure' + i] || '').trim()
+          });
+        }
+      }
     });
   }
 

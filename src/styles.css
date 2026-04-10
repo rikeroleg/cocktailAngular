@@ -1,6 +1,95 @@
 /* You can add global styles to this file, and also import other style files */
-body {
-    background-image: url("back.jpg");
-    background-size: 100%;
-    backface-visibility: 0.5;  
+*, *::before, *::after {
+  box-sizing: border-box;
 }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #f0e6d3;
+  background: linear-gradient(
+    -45deg,
+    #1a0533,
+    #3d0a6e,
+    #1a0533,
+    #4a0e2a,
+    #0a1a4a,
+    #1a0533
+  );
+  background-size: 400% 400%;
+  animation: bgShift 10s ease infinite;
+}
+
+@keyframes bgShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Fireworks ── */
+.fireworks-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-container {
+  position: relative;
+  z-index: 1;
+}
+
+.fw {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  animation: rocket 1.6s ease-in infinite, burst 1.6s ease-out infinite;
+}
+
+/* Rocket trail: dot rises then disappears */
+@keyframes rocket {
+  0%   { opacity: 1; transform: translateY(0); }
+  50%  { opacity: 1; transform: translateY(-120px); }
+  51%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* Burst: box-shadow particles explode then fade */
+@keyframes burst {
+  0%, 50% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  60% {
+    box-shadow:
+       0   -45px 0 -1px #ff6fd8,
+       32px -32px 0 -1px #f5c842,
+       45px   0   0 -1px #6ee0fa,
+       32px  32px 0 -1px #a8ff78,
+       0    45px 0 -1px #f97316,
+      -32px  32px 0 -1px #ff6fd8,
+      -45px   0   0 -1px #f5c842,
+      -32px -32px 0 -1px #6ee0fa;
+  }
+  100% {
+    box-shadow:
+       0   -90px 0 -2px rgba(255,111,216,0),
+       64px -64px 0 -2px rgba(245,200,66,0),
+       90px   0   0 -2px rgba(110,224,250,0),
+       64px  64px 0 -2px rgba(168,255,120,0),
+       0    90px 0 -2px rgba(249,115,22,0),
+      -64px  64px 0 -2px rgba(255,111,216,0),
+      -90px   0   0 -2px rgba(245,200,66,0),
+      -64px -64px 0 -2px rgba(110,224,250,0);
+  }
+}
+
+/* Position & timing for each firework */
+.fw1 { left: 10%; top: 55%; animation-delay: 0s;    background: #ff6fd8; animation-duration: 2.8s; }
+.fw2 { left: 85%; top: 40%; animation-delay: 0.7s;  background: #f5c842; animation-duration: 3.2s; }
+.fw3 { left: 25%; top: 25%; animation-delay: 1.4s;  background: #6ee0fa; animation-duration: 2.5s; }
+.fw4 { left: 70%; top: 65%; animation-delay: 2.0s;  background: #a8ff78; animation-duration: 3.0s; }
+.fw5 { left: 50%; top: 35%; animation-delay: 0.4s;  background: #f97316; animation-duration: 2.6s; }
+.fw6 { left: 90%; top: 20%; animation-delay: 1.8s;  background: #ff6fd8; animation-duration: 3.4s; }
